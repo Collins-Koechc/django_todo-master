@@ -7,5 +7,5 @@ A task management web application built while learning Django fundamentals.
 - [x] `Task` database model and migrations
 - [x] Django Admin integration
 - [x] Display tasks on homepage
-- [ ] Create, complete, and delete `tasks`        
+- [x] Create, complete, and delete `tasks`        
 
