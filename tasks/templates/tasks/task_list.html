@@ -18,11 +18,30 @@
 
     <ul>
         {% for task in tasks %}
-        <li>{{ task.title }}</li>
+         <li>
+
+        {% if task.completed %}
+           <s>{{ task.title }}</s>
+        {% else %}
+            {{ task.title }}
+        {% endif %}
+
+        <a href="{% url 'toggle_task' task.id %}">
+            {% if task.completed %}
+                Undo
+            {% else %}
+                Mark as Complete
+            {% endif %}
+        </a>
+        |
+        <a href="{% url 'delete_task' task.id %}">Delete</a>
+        </li>   
+
         {% empty %}
         <li>No tasks available.</li>
         {% endfor %}
     </ul>
+
     <hr>
 </body>
 </html>

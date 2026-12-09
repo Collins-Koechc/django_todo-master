@@ -1,4 +1,4 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect,get_object_or_404
 # Create your views here.
 from .models import Task
 from .forms import TaskForms
@@ -18,3 +18,13 @@ def task_list(request):
     }
 
     return render(request, 'tasks/task_list.html', context)
+def toggle_task(request, pk):
+    task =get_object_or_404(Task, pk=pk)
+    task.completed = not task.completed
+    task.save()
+    return redirect('task_list')
+
+def delete_task(request, pk):
+    task = get_object_or_404(Task, pk=pk)
+    task.delete()
+    return redirect('task_list')    

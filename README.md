@@ -6,6 +6,13 @@ A task management web application built while learning Django fundamentals.
 - [x] Project setup and `tasks` app configuration
 - [x] `Task` database model and migrations
 - [x] Django Admin integration
-- [x] Display tasks on homepage
-- [x] Create, complete, and delete `tasks`        
+- [x] Display tasks on homepage (Read)
+- [x] Create new tasks via `ModelForm` and `POST` requests (Create)
+- [x] Mark tasks complete/incomplete and delete tasks via dynamic URLs (Update & Delete)
+- [ ] User authentication (private tasks per user)
+- [ ] Clean CSS styling
 
+## Tech Stack
+- Python & Django
+- SQLite
+- HTML & Django Template Language (DTL)
