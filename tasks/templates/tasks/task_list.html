@@ -6,6 +6,16 @@
     <title>TASKS MANAGER</title>
 </head>
 <body>
+    <h1>TASKS MANAGER</h1>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Add Task</button>
+    </form>
+
+    <hr>
+
+
     <ul>
         {% for task in tasks %}
         <li>{{ task.title }}</li>
@@ -13,6 +23,6 @@
         <li>No tasks available.</li>
         {% endfor %}
     </ul>
-    
+    <hr>
 </body>
 </html>
