@@ -9,7 +9,7 @@ A task management web application built while learning Django fundamentals.
 - [x] Display tasks on homepage (Read)
 - [x] Create new tasks via `ModelForm` and `POST` requests (Create)
 - [x] Mark tasks complete/incomplete and delete tasks via dynamic URLs (Update & Delete)
-- [ ] User authentication (private tasks per user)
+- [x] User authentication (private tasks per user)
 - [ ] Clean CSS styling
 
 ## Tech Stack

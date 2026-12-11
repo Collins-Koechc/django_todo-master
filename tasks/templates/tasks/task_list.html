@@ -6,7 +6,18 @@
     <title>TASKS MANAGER</title>
 </head>
 <body>
+    
+
+    <p>
+        Logged in as  <strong>{{ user.username }}</strong> |
+        <form action="{% url 'logout' %}" method="POST" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Log Out</button>
+        </form>
+    </p>
+
     <h1>TASKS MANAGER</h1>
+    
     <form method="POST">
         {% csrf_token %}
         {{ form.as_p }}
