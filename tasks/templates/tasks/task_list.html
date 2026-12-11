@@ -1,20 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TASKS MANAGER</title>
-</head>
-<body>
-    
-
-    <p>
-        Logged in as  <strong>{{ user.username }}</strong> |
+{% extends 'tasks/base.html' %}
+{% block content %}
+    <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <span>Logged in as <strong>{{ request.user.username }}</strong></span>
         <form action="{% url 'logout' %}" method="POST" style="display:inline;">
             {% csrf_token %}
-            <button type="submit">Log Out</button>
+            <button type="submit" class="secondary outline" style="padding: 0.3rem 0.8rem;">Log Out</button>
         </form>
-    </p>
+    </header>
 
     <h1>TASKS MANAGER</h1>
     
@@ -26,33 +18,24 @@
 
     <hr>
 
-
-    <ul>
-        {% for task in tasks %}
-         <li>
-
+    {% for task in tasks %}
+     <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.6rem; border-bottom: 1px solid #eee;">
+    <span>
         {% if task.completed %}
-           <s>{{ task.title }}</s>
+           <s style="color: gray;">{{ task.title }}</s>
         {% else %}
             {{ task.title }}
         {% endif %}
 
-        <a href="{% url 'toggle_task' task.id %}">
-            {% if task.completed %}
-                Undo
-            {% else %}
-                Mark as Complete
-            {% endif %}
-        </a>
+    </span>
+    <span>
+        <a href="{% url 'toggle_task' task.id %}">{% if task.completed %}Undo{% else %}Mark as Complete{% endif %}</a>
         |
-        <a href="{% url 'delete_task' task.id %}">Delete</a>
-        </li>   
+        <a href="{% url 'delete_task' task.id %}" style="color: #d93526;">Delete</a>
+    </span>
+     </div>
 
         {% empty %}
-        <li>No tasks available.</li>
+        <p>No tasks yet! Add some tasks.</p>
         {% endfor %}
-    </ul>
-
-    <hr>
-</body>
-</html>
+{% endblock %}

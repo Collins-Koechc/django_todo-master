@@ -1,20 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up - Todo Master</title>
-</head>
-<body>
-    <h1>Sign Up</h1>
+{% extends 'tasks/base.html' %}
+{% block content %}
+    <h2>Sign Up for Todo Master</h2>
 
     {% if form.errors %}
-      <div style="color: red;">
+      <div style="color: #d93526; margin-bottom:1rem;">
         <strong>Please fix the error below</strong>
         {{ form.errors }}
     
       </div>
-    {% endif %}  
+    {% endif %}   
 
     <form method="POST">
         {% csrf_token %}
@@ -22,5 +16,4 @@
         <button type="submit">Sign Up</button>
     </form>
     <p>Already have an account? <a href="{% url 'login' %}">Log in here</a></p>
-</body>
-</html>
+{% endblock %}

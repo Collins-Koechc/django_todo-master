@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo MasterS</title>
+    <style>
+    body { font-family: system-ui, sans-serif; background: #f4f6f8; margin: 0; padding: 2rem; }
+    .container { max-width: 600px; margin: auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    input[type="text"], input[type="password"] { width: 100%; padding: 0.5rem; margin-top: 0.3rem; box-sizing: border-box; }
+    button { background: #2563eb; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 5px; cursor: pointer; }
+    a { color: #2563eb; text-decoration: none; }
+</style>
+
+</head>
+<body>
+    <main class="container" style="max-width: 650px; margin-top:2rem ;">
+        <article>
+            {% block content %}
+            {% endblock %}
+        </article>
+    </main>
+    
+</body>
+</html>
